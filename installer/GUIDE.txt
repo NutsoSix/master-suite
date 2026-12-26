@@ -1,0 +1,133 @@
+﻿NUTSOSIX MASTER SUITE 1.0.0
+What is inside, how it sounds, how to use it
+
+Windows 10/11, 64-bit. VST3 plugins for your DAW, plus standalone apps.
+
+
+WHICH ONE DO I OPEN?
+
+  Make beats and play drum sounds ........ s3060-AN-Synergy
+  Add tone to a track, bus or mix ........ Aether NAM Tape
+  Split a song and drive each part ....... FMX StemDrive or StemDrive Console
+  Give each part its own DAW track ....... an MO version, or StemDrive Return
+
+"MO" means multi-out: the same plugin as an instrument with extra outputs,
+so each part gets its own mixer track.
+
+
+1. s3060-AN-SYNERGY 3.0.0  (and MO)
+A drum sampler and sequencer that plays through the whole of Aether NAM.
+
+Sound
+- MPC 60 engine: 12-bit, dark, dense and grainy. Low-tuned kicks and breaks
+  get fat and dirty.
+- MPC 3000 engine: 16-bit, heavier lows, a more open top, tighter hits.
+- PUNCH lifts the attack. DRIVE glues the kit like a hot console input.
+- Up to four NAM models blend on the bus, by slider or by the NAM square.
+- Swing in the MPC style: 54% is a light push, 58-62% a head-nod, 66% triplets.
+
+Use
+1. Put it on an instrument / MIDI track.
+2. Click the pads: built-in drums play right away.
+3. Drag a WAV, AIFF, FLAC or OGG onto a pad.
+4. Pick MPC 60 or MPC 3000, then set DRIVE, DAC CLOCK and LOWPASS.
+5. Open SEQUENCE to build the beat, or play from MIDI (notes 36-51 = bank A).
+6. AETHER NAM opens the full tone chain. SOURCE sets what goes through it.
+
+Try: MPC 60, DRIVE 8-10 dB, LOWPASS 9-11 kHz, SWING 58-62% for dusty boom-bap.
+MO adds Stem 1-16: the stem console's channels on their own DAW tracks.
+
+
+2. AETHER NAM TAPE 0.21.0  (and AETHER NAM MO)
+A studio chain built around Neural Amp Modeler captures. For vocals, drums,
+bass, guitars, buses and whole mixes.
+
+Sound
+- NAM: the tone of a captured amp, preamp, compressor or tape machine.
+- 13 preamps, from CLEAN 101 (transparent) through BRIT 73 (thick mids, iron
+  lows) and VALVE 737 (silky vocal top) to GERMANIUM (fuzzy and dirty).
+- Tape: wow, flutter, bias, wear and hiss. Cabinet IRs, or a hi-fi room.
+- S-50 and ASR-10 sampler colour: 12-bit grit and 90s converter grain.
+- 10 compressors, 6 mastering EQs, 128 microphone voicings, a transient shaper.
+- REVERB: a real room, or SLOWED: pitched down with a long drifting tail,
+  still in time with the song.
+
+Use
+1. Put Aether NAM Tape on an audio track, bus or master.
+2. Load a .nam model. For preamp, tape or compressor captures switch Outboard
+   on, so the cabinet is skipped.
+3. Pick a preamp. Preamp gain and NAM drive set how hard it works.
+4. Add only what you need: MIC, Comps, EQ, tape, REVERB. MIC,
+   TRANSIENT, REVERB and STEMS stay off until you switch them on.
+5. Use the A-D snapshots with MATCH to compare at the same loudness.
+
+MO is an instrument. It can host another VST3 instrument and run it through
+the NAM and everything else, and it sends stems out on Ch 1-16.
+
+
+3. FMX STEMDRIVE 0.2.3  (and MO)
+A stem console that also runs Flow .fmx Spaces.
+
+Sound
+- Splits a mix into 14 parts with no added latency: kick attacks, bass,
+  vocal range, wide synths, hats, air, ambience and more.
+- Each part gets up to +65 dB Gain and its own drive: Clean, Classic (rounded,
+  odd harmonics), Asymmetric (even harmonics, softer hits) or Hard (clipped).
+- Untouched, the parts add back up to the original mix.
+
+Use
+1. Put it on the song or the drum bus.
+2. Click StemDrive Split. The channels appear.
+3. Raise Drive on one part at a time. Use Blend to keep some of the clean sound.
+4. Use Key with Duck to let the kick push the bass down.
+5. "+ insert" loads an FMX Space, a VST3 effect or the Reference System.
+
+The built-in split works by frequency, attack and width. It shapes a mix; it
+does not isolate a voice. For isolated stems, load LALAL.AI or Acon Remix in
+slot A if you own them.
+
+
+4. STEMDRIVE CONSOLE 0.8.2
+The same console without FMX Spaces and the +65 dB Gain, but with StemDrive NAM:
+a NAM capture on any channel or on the master, on the CPU or the graphics card.
+Choose this one to put amp, preamp or tape captures on single stems.
+
+
+5. STEMDRIVE RETURN 0.8.1
+Puts one stem on its own audio track. It has no sound of its own.
+
+1. Put a StemDrive console on the song.
+2. Make an audio track per stem and put StemDrive Return on each.
+3. Pick the channel (a new Return takes the next free one).
+4. Ableton Live: Audio From = the console's track, Monitor = In. The Return
+   then shows green: no added latency.
+Two consoles in one project: give each its own SEND bus.
+
+
+SETTING UP AN MO PLUGIN
+
+Ableton Live
+1. Put the MO plugin on a MIDI track.
+2. To feed it a song: open the device's Sidechain section, Audio From = the
+   song's track. Set the song's track to Audio To = Sends Only.
+3. For each part make an audio track: Audio From = the MIDI track, then
+   Ch 1, Ch 2 ... (Stem 1, Stem 2 ... in Synergy MO). Monitor = In.
+In Aether NAM MO and Synergy MO, switch STEMDRIVE on in the STEMS view first.
+
+Cubase
+Add it as an instrument track, activate its extra outputs, switch on
+Side-Chain and route the song to it.
+
+
+GOOD TO KNOW
+- NAM models, impulse responses and FMX Spaces are not included.
+- Synergy, FMX StemDrive and StemDrive Console need the Microsoft Edge WebView2
+  Runtime (part of Windows 11). Use a CPU with AVX2.
+- MPC, Akai, Ensoniq, Roland, LALAL.AI, Acon, Flow and other names belong to
+  their owners. The voicings are in the style of the gear, not made or endorsed
+  by those companies.
+- License: GNU AGPLv3. Source code:
+  https://github.com/NutsoSix/s3060-an-synergy
+  https://github.com/NutsoSix/aether-nam
+  https://github.com/NutsoSix/fmx-stemdrive
+  https://github.com/NutsoSix/stemdrive-console
