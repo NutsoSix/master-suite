@@ -69,6 +69,11 @@ Aether NAM Tape has the same stem console inside, so Return works with it too.
 4. Make one audio track per stem, put StemDrive Return on each and pick the stem.
 5. Ableton Live: set *Audio From* to the Aether track and *Monitor* to **In**.
 
+**The sound:** in Post, the whole song hits the amp, tape and cab together, so the
+parts share one tone. Then you split it and give each stem its own drive, level and
+effects. In Pre, you get the stems from before the NAM, with only the console's drive
+on them, ready for a different treatment on every track.
+
 A stem that plays on a Return leaves Aether's own output, so you don't hear it twice.
 Set the channel's **Out** to **Return + Master** to keep it in both. Stages after the
 console, such as the limiter, don't reach the Returns.
