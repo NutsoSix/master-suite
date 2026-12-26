@@ -57,6 +57,28 @@ Puts one stem on its own audio track. It adds no sound of its own.
 Using two consoles in one project? Give each its own **SEND** bus, and set its
 Returns to the same bus.
 
+### With the stems in Aether NAM Tape
+
+Aether NAM Tape has the same stem console inside, so Return works with it too.
+
+1. Put Aether NAM Tape on the song's track. In the **STEMS** view, switch it on and
+   leave **Mix** at 100%.
+2. Choose the **Position**. **Post** gives stems that already have the NAM, tape and
+   cab sound. **Pre** gives stems from before the NAM.
+3. Click **OPEN CONSOLE** and load **StemDrive Split**. Leave **SEND** on Bus 1.
+4. Make one audio track per stem, put StemDrive Return on each and pick the stem.
+5. Ableton Live: set *Audio From* to the Aether track and *Monitor* to **In**.
+
+A stem that plays on a Return leaves Aether's own output, so you don't hear it twice.
+Set the channel's **Out** to **Return + Master** to keep it in both. Stages after the
+console, such as the limiter, don't reach the Returns.
+
+In Post, a Return doesn't count the delay of the stages before the console. If the
+stems sound late, switch off NAM oversampling and GPU, or correct it with the track's
+delay setting.
+
+Aether NAM MO doesn't use Return: its stems come out on Ch 1-16.
+
 ## How to use the MO plugins
 
 Synergy MO, Aether NAM MO and FMX StemDrive MO. **MO** means multi-out: one
