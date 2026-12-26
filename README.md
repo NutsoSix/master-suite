@@ -27,8 +27,59 @@ The files are the same as in the separate releases. The four standalone apps
 and all manuals are included. **MO** means multi-out: the same plugin as an
 instrument, with each stem on its own mixer track.
 
-**How it sounds and how to use it:** [GUIDE.txt](GUIDE.txt), also installed with
-the suite.
+**Every plugin, its sound and first steps:** [GUIDE.txt](GUIDE.txt), also installed
+with the suite.
+
+## The sound
+
+Warm, thick and hands-on: the feel of old samplers, tape and studio hardware,
+with modern control. Drums go from dark, crunchy 12-bit to heavy and open.
+Neural captures bring the tone of real amps, preamps and tape machines. Around
+them you get smooth to dirty preamps, tape wobble, compressors that glue or
+punch, mastering EQs, and room or slowed reverb that stays in time.
+
+Split a mix into parts and drive each one its own way: grit on the snare, weight
+on the bass, a clean top end. Keep it subtle for polish, or push it hard for
+dust, crunch and saturation.
+
+## How to use StemDrive Return
+
+Puts one stem on its own audio track. It adds no sound of its own.
+
+1. Put FMX StemDrive or StemDrive Console on the song's track and click
+   **StemDrive Split**.
+2. Make one audio track per stem and put StemDrive Return on each.
+3. Pick the stem in each Return. A new Return takes the next free one.
+4. Ableton Live: set *Audio From* to the console's track and *Monitor* to **In**.
+   The Return shows green when it adds no latency.
+5. Mix each stem like any other track.
+
+Using two consoles in one project? Give each its own **SEND** bus, and set its
+Returns to the same bus.
+
+## How to use the MO plugins
+
+Synergy MO, Aether NAM MO and FMX StemDrive MO. **MO** means multi-out: one
+instrument that sends each stem to its own mixer track. You don't need StemDrive
+Return.
+
+**Ableton Live**
+
+1. Put the MO plugin on a MIDI track.
+2. To process a song, open the device's **Sidechain** section and set *Audio From*
+   to the song's track. Set the song's track to *Audio To*: **Sends Only**.
+3. In Aether NAM MO and Synergy MO, switch STEMDRIVE on in the **STEMS** view. In
+   Synergy MO, also set **SOURCE** to **STEMS IN** if you are processing a song.
+   Leave it on **3060 MIX** to split your own beat.
+4. Load **StemDrive Split** in the console.
+5. Make an audio track for each stem. Set *Audio From* to the MIDI track, pick
+   Ch 1, Ch 2 and so on (Stem 1, Stem 2 in Synergy MO), and set *Monitor* to **In**.
+
+**Cubase:** add it as an instrument track, activate its extra outputs, switch on
+Side-Chain and route the song to it.
+
+**Return or MO?** Use Return to keep the console as an effect on the song's track.
+Use MO to have everything come out of one instrument.
 
 ## Good to know
 
