@@ -1,16 +1,16 @@
 ﻿; NutsoSix Master Suite: one installer for s3060-AN-Synergy (+ MO), Aether NAM
-; Tape (+ MO), FMX StemDrive (+ MO), StemDrive Console and StemDrive Return.
+; Tape (+ MO, Return), FMX StemDrive (+ MO), StemDrive Console and StemDrive Return.
 ; Packs the released files from release\<product>-v<version> unchanged.
 ; For an update: change the versions below, in GUIDE.txt, and SuiteVersion.
 ; Artwork: make_art.ps1.  Compile: ISCC.exe MasterSuite.iss
 ; Test without admin: Setup.exe /VERYSILENT /CURRENTUSER /DIR=<dir> /VST3DIR=<dir>
 ; A plugin that is already installed in a NEWER version is left alone.
 
-#define SuiteVersion "1.0.0"
+#define SuiteVersion "1.1.0"
 #define SynVer "3.0.0"
-#define AetVer "0.21.0"
-#define FmxVer "0.2.3"
-#define ConVer "0.8.2"
+#define AetVer "0.22.1"
+#define FmxVer "0.3.0"
+#define ConVer "0.8.3"
 #define RetVer "0.8.1"
 #define Root "..\..\.."
 #define Syn Root + "\release\s3060-AN-Synergy-v" + SynVer
@@ -63,7 +63,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Messages]
 WelcomeLabel1=NutsoSix Master Suite
-WelcomeLabel2=One setup for all of these. Pick what you want:%n%n  •  s3060-AN-Synergy {#SynVer} and MO: drum sampler through Aether NAM%n  •  Aether NAM Tape {#AetVer} and MO: NAM, tape and studio chain%n  •  FMX StemDrive {#FmxVer} and MO: stem console with Flow Spaces%n  •  StemDrive Console {#ConVer}: stem console with NAM inserts%n  •  StemDrive Return {#RetVer}: a stem on its own DAW track%n%nClose your DAW before continuing, so the plugins can be replaced.
+WelcomeLabel2=One setup for all of these. Pick what you want:%n%n  •  s3060-AN-Synergy {#SynVer} and MO: drum sampler through Aether NAM%n  •  Aether NAM Tape {#AetVer}, MO and Return: NAM, tape, studio chain%n  •  FMX StemDrive {#FmxVer} and MO: stem console with Flow Spaces%n  •  StemDrive Console {#ConVer}: stem console with NAM inserts%n  •  StemDrive Return {#RetVer}: a stem on its own DAW track%n%nClose your DAW before continuing, so the plugins can be replaced.
 InfoBeforeLabel=What each plugin does, how it sounds and how to use it. The guide is installed too.
 SelectDirLabel3=Setup will install the standalone apps and the manuals into this folder. (The VST3 plugins get their own page next.)
 
@@ -77,6 +77,7 @@ Name: "syn"; Description: "s3060-AN-Synergy {#SynVer} (drum sampler, instrument)
 Name: "synmo"; Description: "s3060-AN-Synergy MO {#SynVer} (multi-out)"; Types: full plugins
 Name: "aet"; Description: "Aether NAM Tape {#AetVer} (effect)"; Types: full plugins
 Name: "aetmo"; Description: "Aether NAM MO {#AetVer} (multi-out instrument)"; Types: full plugins
+Name: "aetret"; Description: "Aether NAM Return {#AetVer} (a stem through its own full chain)"; Types: full plugins
 Name: "fmx"; Description: "FMX StemDrive {#FmxVer} (effect)"; Types: full plugins
 Name: "fmxmo"; Description: "FMX StemDrive MO {#FmxVer} (multi-out instrument)"; Types: full plugins
 Name: "con"; Description: "StemDrive Console {#ConVer} (effect)"; Types: full plugins
@@ -96,6 +97,7 @@ Type: filesandordirs; Name: "{code:GetVst3Dir}\s3060-AN-Synergy.vst3"; Component
 Type: filesandordirs; Name: "{code:GetVst3Dir}\s3060-AN-Synergy MO.vst3"; Components: synmo; Check: NotNewer('s3060-AN-Synergy MO', '{#SynVer}')
 Type: filesandordirs; Name: "{code:GetVst3Dir}\Aether NAM Tape.vst3"; Components: aet; Check: NotNewer('Aether NAM Tape', '{#AetVer}')
 Type: filesandordirs; Name: "{code:GetVst3Dir}\Aether NAM MO.vst3"; Components: aetmo; Check: NotNewer('Aether NAM MO', '{#AetVer}')
+Type: filesandordirs; Name: "{code:GetVst3Dir}\Aether NAM Return.vst3"; Components: aetret; Check: NotNewer('Aether NAM Return', '{#AetVer}')
 Type: filesandordirs; Name: "{code:GetVst3Dir}\FMX StemDrive.vst3"; Components: fmx; Check: NotNewer('FMX StemDrive', '{#FmxVer}')
 Type: filesandordirs; Name: "{code:GetVst3Dir}\FMX StemDrive MO.vst3"; Components: fmxmo; Check: NotNewer('FMX StemDrive MO', '{#FmxVer}')
 Type: filesandordirs; Name: "{code:GetVst3Dir}\StemDrive Console.vst3"; Components: con; Check: NotNewer('StemDrive Console', '{#ConVer}')
@@ -108,6 +110,7 @@ Source: "{#Syn}\VST3\s3060-AN-Synergy MO.vst3\*"; DestDir: "{code:GetVst3Dir}\s3
 Source: "{#Syn}\Standalone\s3060-AN-Synergy.exe"; DestDir: "{app}"; Components: apps\syn; Flags: ignoreversion
 Source: "{#Aet}\VST3\Aether NAM Tape.vst3\*"; DestDir: "{code:GetVst3Dir}\Aether NAM Tape.vst3"; Components: aet; Check: NotNewer('Aether NAM Tape', '{#AetVer}'); Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#Aet}\VST3\Aether NAM MO.vst3\*"; DestDir: "{code:GetVst3Dir}\Aether NAM MO.vst3"; Components: aetmo; Check: NotNewer('Aether NAM MO', '{#AetVer}'); Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#Aet}\VST3\Aether NAM Return.vst3\*"; DestDir: "{code:GetVst3Dir}\Aether NAM Return.vst3"; Components: aetret; Check: NotNewer('Aether NAM Return', '{#AetVer}'); Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#Aet}\Standalone\Aether NAM Tape.exe"; DestDir: "{app}"; Components: apps\aet; Flags: ignoreversion
 Source: "{#Fmx}\VST3\FMX StemDrive.vst3\*"; DestDir: "{code:GetVst3Dir}\FMX StemDrive.vst3"; Components: fmx; Check: NotNewer('FMX StemDrive', '{#FmxVer}'); Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#Fmx}\VST3\FMX StemDrive MO.vst3\*"; DestDir: "{code:GetVst3Dir}\FMX StemDrive MO.vst3"; Components: fmxmo; Check: NotNewer('FMX StemDrive MO', '{#FmxVer}'); Flags: ignoreversion recursesubdirs createallsubdirs
@@ -120,8 +123,8 @@ Source: "GUIDE.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Syn}\Documentation\*"; DestDir: "{app}\Documentation\s3060-AN-Synergy"; Components: syn synmo apps\syn; Flags: ignoreversion
 Source: "{#Syn}\CHANGELOG.md"; DestDir: "{app}\Documentation\s3060-AN-Synergy"; Components: syn synmo apps\syn; Flags: ignoreversion
 Source: "{#Syn}\README.md"; DestDir: "{app}\Documentation\s3060-AN-Synergy"; Components: syn synmo apps\syn; Flags: ignoreversion
-Source: "{#Aet}\*.md"; DestDir: "{app}\Documentation\Aether NAM Tape"; Components: aet aetmo apps\aet; Flags: ignoreversion
-Source: "{#Aet}\*.txt"; DestDir: "{app}\Documentation\Aether NAM Tape"; Components: aet aetmo apps\aet; Flags: ignoreversion
+Source: "{#Aet}\*.md"; DestDir: "{app}\Documentation\Aether NAM Tape"; Components: aet aetmo aetret apps\aet; Flags: ignoreversion
+Source: "{#Aet}\*.txt"; DestDir: "{app}\Documentation\Aether NAM Tape"; Components: aet aetmo aetret apps\aet; Flags: ignoreversion
 Source: "{#Fmx}\*.md"; DestDir: "{app}\Documentation\FMX StemDrive"; Components: fmx fmxmo ret apps\fmx; Flags: ignoreversion
 Source: "{#Fmx}\*.txt"; DestDir: "{app}\Documentation\FMX StemDrive"; Components: fmx fmxmo ret apps\fmx; Flags: ignoreversion
 Source: "{#Con}\*.md"; DestDir: "{app}\Documentation\StemDrive Console"; Components: con apps\con; Flags: ignoreversion
@@ -206,6 +209,7 @@ begin
   NoteKept('synmo', 's3060-AN-Synergy MO', '{#SynVer}');
   NoteKept('aet', 'Aether NAM Tape', '{#AetVer}');
   NoteKept('aetmo', 'Aether NAM MO', '{#AetVer}');
+  NoteKept('aetret', 'Aether NAM Return', '{#AetVer}');
   NoteKept('fmx', 'FMX StemDrive', '{#FmxVer}');
   NoteKept('fmxmo', 'FMX StemDrive MO', '{#FmxVer}');
   NoteKept('con', 'StemDrive Console', '{#ConVer}');

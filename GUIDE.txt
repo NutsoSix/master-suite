@@ -1,4 +1,4 @@
-﻿NUTSOSIX MASTER SUITE 1.0.0
+﻿NUTSOSIX MASTER SUITE 1.1.0
 What is inside, how it sounds, how to use it
 
 Windows 10/11, 64-bit. VST3 plugins for your DAW, plus standalone apps.
@@ -10,6 +10,7 @@ WHICH ONE DO I OPEN?
   Add tone to a track, bus or mix ........ Aether NAM Tape
   Split a song and drive each part ....... FMX StemDrive or StemDrive Console
   Give each part its own DAW track ....... an MO version, or StemDrive Return
+  Give each part its own NAM and effects . Aether NAM Return
 
 "MO" means multi-out: the same plugin as an instrument with extra outputs,
 so each part gets its own mixer track.
@@ -38,7 +39,7 @@ Try: MPC 60, DRIVE 8-10 dB, LOWPASS 9-11 kHz, SWING 58-62% for dusty boom-bap.
 MO adds Stem 1-16: the stem console's channels on their own DAW tracks.
 
 
-2. AETHER NAM TAPE 0.21.0  (and AETHER NAM MO)
+2. AETHER NAM TAPE 0.22.1  (with AETHER NAM MO and AETHER NAM RETURN)
 A studio chain built around Neural Amp Modeler captures. For vocals, drums,
 bass, guitars, buses and whole mixes.
 
@@ -64,8 +65,18 @@ Use
 MO is an instrument. It can host another VST3 instrument and run it through
 the NAM and everything else, and it sends stems out on Ch 1-16.
 
+RETURN is StemDrive Return and the full Aether NAM in one plugin: each stem gets
+its own NAM, preamp, tape, EQs, compressors, mics and reverb.
+1. Put StemDrive Console, FMX StemDrive or Aether NAM Tape (STEMS on) on the
+   song. The MO versions do not feed a Return.
+2. Make an audio track per stem, put Aether NAM Return on each and pick the stem
+   in the bar at the top.
+3. Ableton Live: Audio From = the console's track, Monitor = In.
+Every Return is a full Aether NAM. With NAM models on many stems, use Eco CPU or
+GPU, or freeze tracks.
 
-3. FMX STEMDRIVE 0.2.3  (and MO)
+
+3. FMX STEMDRIVE 0.3.0  (and MO)
 A stem console that also runs Flow .fmx Spaces.
 
 Sound
@@ -87,7 +98,7 @@ does not isolate a voice. For isolated stems, load LALAL.AI or Acon Remix in
 slot A if you own them.
 
 
-4. STEMDRIVE CONSOLE 0.8.2
+4. STEMDRIVE CONSOLE 0.8.3
 The same console without FMX Spaces and the +65 dB Gain, but with StemDrive NAM:
 a NAM capture on any channel or on the master, on the CPU or the graphics card.
 Choose this one to put amp, preamp or tape captures on single stems.

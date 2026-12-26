@@ -7,7 +7,7 @@ and stem consoles. Tick the plugins you want.
 
 ## Download
 
-Get **NutsoSix-MasterSuite-1.0.0-Windows-Setup.exe** from the
+Get **NutsoSix-MasterSuite-1.1.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/master-suite/releases/latest).
 
 Requirements: Windows 10/11 x64, a CPU with AVX2, and the Microsoft Edge
@@ -18,9 +18,10 @@ WebView2 Runtime (part of Windows 11) for Synergy and the StemDrive consoles.
 | Plugin | Version | What it is | Source code |
 |---|---|---|---|
 | **s3060-AN-Synergy** and **MO** | 3.0.0 | Drum sampler and sequencer through the full Aether NAM | [v3.0.0](https://github.com/NutsoSix/s3060-an-synergy/releases/tag/v3.0.0) |
-| **Aether NAM Tape** and **Aether NAM MO** | 0.21.0 | NAM captures, preamps, tape, compressors, EQs, mics, reverb | [v0.21.0](https://github.com/NutsoSix/aether-nam/releases/tag/v0.21.0) |
-| **FMX StemDrive** and **MO** | 0.2.3 | Stem console with Flow `.fmx` Spaces | [v0.2.3](https://github.com/NutsoSix/fmx-stemdrive/releases/tag/v0.2.3) |
-| **StemDrive Console** | 0.8.2 | Stem console with NAM captures as inserts | [v0.8.2](https://github.com/NutsoSix/stemdrive-console/releases/tag/v0.8.2) |
+| **Aether NAM Tape** and **Aether NAM MO** | 0.22.1 | NAM captures, preamps, tape, compressors, EQs, mics, reverb | [v0.22.1](https://github.com/NutsoSix/aether-nam/releases/tag/v0.22.1) |
+| **Aether NAM Return** | 0.22.1 | Puts one stem on its own DAW track, through its own full Aether NAM | with Aether NAM Tape |
+| **FMX StemDrive** and **MO** | 0.3.0 | Stem console with Flow `.fmx` Spaces | [v0.3.0](https://github.com/NutsoSix/fmx-stemdrive/releases/tag/v0.3.0) |
+| **StemDrive Console** | 0.8.3 | Stem console with NAM captures as inserts | [v0.8.3](https://github.com/NutsoSix/stemdrive-console/releases/tag/v0.8.3) |
 | **StemDrive Return** | 0.8.1 | Puts one stem on its own DAW track | with StemDrive Console |
 
 The files are the same as in the separate releases. The four standalone apps
@@ -83,6 +84,21 @@ stems sound late, switch off NAM oversampling and GPU, or correct it with the tr
 delay setting.
 
 Aether NAM MO doesn't use Return: its stems come out on Ch 1-16.
+
+## How to use Aether NAM Return
+
+StemDrive Return and the full Aether NAM in one plugin: each stem gets its own NAM,
+preamp, tape, EQs, compressors, mics and reverb.
+
+1. Put StemDrive Console, FMX StemDrive or Aether NAM Tape (STEMS on) on the song's
+   track and load **StemDrive Split**. The MO versions don't feed a Return.
+2. Make one audio track per stem, put Aether NAM Return on each and pick the stem in
+   the bar at the top. A new one takes the next free stem.
+3. Ableton Live: set *Audio From* to the console's track and *Monitor* to **In**.
+4. Load a NAM model and shape the stem.
+
+Every Return is a full Aether NAM. With NAM models on many stems, use Eco CPU or GPU,
+or freeze tracks.
 
 ## How to use the MO plugins
 
